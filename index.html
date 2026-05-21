@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yogitha Penugonda | Portfolio</title>
+  <meta name="description" content="Portfolio of Yogitha Penugonda, B.Tech student in Computer Science and Artificial Intelligence at Pragati Engineering College." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: #38bdf8;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    .navbar {
+      max-width: 1150px;
+      margin: auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #f8fafc;
+      font-weight: 500;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      color: #38bdf8;
+    }
+
+    .hero h2 {
+      font-size: 1.4rem;
+      color: #cbd5e1;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      margin-bottom: 25px;
+      padding: 0 10px;
+    }
+
+    .hero-contact {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .hero-contact a,
+    .hero-contact span {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: #0ea5e9;
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      background: transparent;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(56, 189, 248, 0.1);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      color: #38bdf8;
+      margin-bottom: 35px;
+    }
+
+    .about-box,
+    .card {
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .about-box p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      text-align: center;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .grid-2,
+    .grid-3,
+    .contact-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .contact-grid {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card h3 {
+      color: #ffffff;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .card h4 {
+      color: #7dd3fc;
+      margin-bottom: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .timeline-year {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      font-size: 0.9rem;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .skill-tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      font-size: 0.92rem;
+    }
+
+    .contact-card a,
+    .contact-card p {
+      color: #cbd5e1;
+      word-break: break-word;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.95);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero h2 {
+        font-size: 1.1rem;
+      }
+
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="navbar">
+      <div class="logo">Yogitha Penugonda</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Hi, I'm <span>Yogitha Penugonda</span></h1>
+      <h2>B.Tech Student | Computer Science and Artificial Intelligence</h2>
+      <p>
+        I am a motivated and enthusiastic student at Pragati Engineering College with a strong interest
+        in Artificial Intelligence, Machine Learning, and software development.
+      </p>
+
+      <div class="hero-contact">
+        <span>📞 9989901824</span>
+        <a href="mailto:yogithapenugonda@gmail.com">📧 yogithapenugonda@gmail.com</a>
+        <span>📍 4-634, MRK Puram, Anaparthy, Andhra Pradesh, India</span>
+      </div>
+
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-secondary">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-box">
+      <p>
+        I am a motivated and enthusiastic B.Tech student specializing in Computer Science and Artificial
+        Intelligence at Pragati Engineering College. I have a strong interest in Artificial Intelligence,
+        Machine Learning, and software development. I enjoy learning new technologies and applying my
+        knowledge through academic projects. I am eager to gain practical experience, strengthen my
+        technical skills, and contribute effectively to real-world applications.
+      </p>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="timeline-year">2024 – 2028</span>
+        <h3>Pragati Engineering College</h3>
+        <h4>B.Tech in Computer Science and Engineering (Artificial Intelligence)</h4>
+        <p>
+          Currently pursuing Bachelor of Technology with specialization in Artificial Intelligence.
+          Gaining strong foundational knowledge in programming, data structures, machine learning,
+          and AI concepts through coursework and academic projects.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="timeline-year">2022 – 2024</span>
+        <h3>Board of Intermediate Education, Andhra Pradesh</h3>
+        <h4>Intermediate (MPC)</h4>
+        <p>
+          Completed intermediate education with a focus on Mathematics, Physics, and Chemistry,
+          building strong analytical and problem-solving skills.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="timeline-year">2021 – 2022</span>
+        <h3>Board of Secondary Education, Andhra Pradesh</h3>
+        <h4>Secondary School (SSC)</h4>
+        <p>
+          Successfully completed secondary school education with emphasis on core subjects
+          and overall academic development.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Academic Projects</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="timeline-year">2024 – Present</span>
+        <h3>Academic and Mini Projects</h3>
+        <p>
+          Worked on academic and mini projects as part of the Computer Science and Artificial Intelligence
+          curriculum. Gained practical exposure to programming, data handling, and problem-solving.
+        </p>
+        <p>
+          Applied basic AI and machine learning concepts in project development and collaborated
+          with peers to complete tasks effectively.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="timeline-year">Portfolio Project</span>
+        <h3>Personal Portfolio Website</h3>
+        <p>
+          Developed a responsive personal portfolio website to showcase my profile, education,
+          skills, academic background, and contact details in a professional format.
+        </p>
+        <p>
+          Built using HTML, CSS, and basic JavaScript as part of internship task preparation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Technical Skills</h3>
+        <div class="skill-list">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">Java (Basics)</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Machine Learning (Basics)</span>
+          <span class="skill-tag">AI Concepts</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Tools & Technologies</h3>
+        <div class="skill-list">
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">Jupyter Notebook</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Canva</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Soft Skills</h3>
+        <div class="skill-list">
+          <span class="skill-tag">Problem-solving</span>
+          <span class="skill-tag">Teamwork</span>
+          <span class="skill-tag">Communication</span>
+          <span class="skill-tag">Time Management</span>
+          <span class="skill-tag">Adaptability</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+      <div class="card contact-card">
+        <h3>Phone</h3>
+        <p>9989901824</p>
+      </div>
+
+      <div class="card contact-card">
+        <h3>Email</h3>
+        <a href="mailto:yogithapenugonda@gmail.com">yogithapenugonda@gmail.com</a>
+      </div>
+
+      <div class="card contact-card">
+        <h3>LinkedIn</h3>
+        <a href="https://www.linkedin.com/in/yogitha-penugonda-78509732b" target="_blank" rel="noopener noreferrer">
+          linkedin.com/in/yogitha-penugonda-78509732b
+        </a>
+      </div>
+
+      <div class="card contact-card">
+        <h3>GitHub</h3>
+        <a href="https://github.com/24A31A4388" target="_blank" rel="noopener noreferrer">
+          github.com/24A31A4388
+        </a>
+      </div>
+
+      <div class="card contact-card">
+        <h3>Address</h3>
+        <p>4-634, MRK Puram, Anaparthy, Andhra Pradesh, India</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Yogitha Penugonda. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
